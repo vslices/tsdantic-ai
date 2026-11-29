@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from pydantic import TypeAdapter
+from pydantic import JsonValue, TypeAdapter
 from pydantic.json_schema import JsonSchemaValue
 
 from .output import StructuredDict
 
 __all__ = ('ExternalContract',)
+
+_JSON_VALUE = TypeAdapter(JsonValue)
 
 
 class ExternalContract:
@@ -44,7 +46,9 @@ class ExternalContract:
 
     def validate(self, value: object) -> JsonSchemaValue:
         """Validate an application boundary without coercing values."""
-        return self._adapter.validate_python(value, strict=True)
+        # Do not let an unconstrained schema property admit arbitrary Python objects.
+        json_value = _JSON_VALUE.validate_python(value, strict=True)
+        return self._adapter.validate_python(json_value, strict=True)
 
     def validate_json(self, value: str | bytes | bytearray) -> JsonSchemaValue:
         """Parse and validate a JSON object without coercing values."""
