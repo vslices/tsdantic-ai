@@ -1,0 +1,11 @@
+{
+  "name": "@vslices/tsdantic-contracts",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "typescript": "5.8.3" },
+  "scripts": {
+    "test": "node --test lower.test.mjs",
+    "generate": "node lower.mjs research.ts ResearchRequest ResearchResult"
+  }
+}
