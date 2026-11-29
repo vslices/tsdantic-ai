@@ -58,7 +58,7 @@ def test_two_agents_exchange_generated_contracts_and_retry_bad_request() -> None
 
     worker = Agent(FunctionModel(worker_model, model_name='worker-test'), output_type=RESULT.output_type)
 
-    async def delegate(ctx: RunContext[None], payload: dict[str, Any]) -> object:
+    async def delegate(ctx: RunContext[object], payload: dict[str, Any]) -> object:
         result = await worker.run(json.dumps(payload), usage=ctx.usage, usage_limits=ctx.usage_limits)
         return result.output
 
@@ -86,14 +86,14 @@ def test_two_agents_exchange_generated_contracts_and_retry_bad_request() -> None
 
 @pytest.mark.parametrize('through_agent', [False, True])
 def test_invalid_delegate_result_is_never_successful(through_agent: bool) -> None:
-    invalid = {'findings': [], 'unresolved': [], 'status': 'invalid'}
+    invalid: dict[str, Any] = {'findings': [], 'unresolved': [], 'status': 'invalid'}
 
     def worker_model(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
         return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, invalid)])
 
     worker = Agent(FunctionModel(worker_model), output_type=RESULT.output_type, retries={'output': 0})
 
-    async def delegate(ctx: RunContext[None], payload: dict[str, Any]) -> object:
+    async def delegate(ctx: RunContext[object], payload: dict[str, Any]) -> object:
         if through_agent:
             return (await worker.run(json.dumps(payload), usage=ctx.usage)).output
         return invalid

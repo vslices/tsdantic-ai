@@ -4,10 +4,10 @@ Normative project scope: [Agent Harness autonomous execution](https://github.com
 
 | Realization | State | Gate |
 | --- | --- | --- |
-| R00 | Complete (source inspection) | Evidence in realizations/R00.md |
-| R01 | Implemented; verification pending | External object validation, simulated Agent, native Python regression |
-| R02 | Lowering and schema validation verified; native integration pending | 22 Node + 17 JSON Schema tests passed; provider transformer and Agent tests pending |
-| R03 | Implemented; verification pending | Two agents, validated request and response boundaries, retry/failure |
+| R00 | Complete | Evidence in realizations/R00.md |
+| R01 | Verified at 9c31a21 | External object validation, simulated native Agent, native Python regression |
+| R02 | Verified at 9c31a21 | 22 Node + native agent/generated schema/provider projection tests |
+| R03 | Verified at 9c31a21 | Two agents, validated request and response boundaries, retry/failure |
 | R04–R06 | Separate repository | Delegation, service and experimental evaluation |
 
-Do not promote R01/R02/R03 to verified until corresponding runtime tests execute successfully. Local source inspection and syntax checks are not integration verification.
+Focused CI run 46323964805 passed 22 Node and 36 Python tests. No live provider inference. Follow-up CI quality fixes require verification; inherited full CI/review gates are not all green. Do not equate a focused success with merge readiness.

@@ -39,7 +39,7 @@ jobs:
           enable-cache: false
       - name: Verify generated schemas and native agent boundaries
         run: |
-          uv run --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -q \
+          uv run --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --group dev python -m pytest --noconftest -c /dev/null -p no:cacheprovider -q \
             "$GITHUB_WORKSPACE/tests/test_external_contracts.py" \
             "$GITHUB_WORKSPACE/tests/test_tsdantic_generated_schema.py" \
             "$GITHUB_WORKSPACE/tests/test_tsdantic_contract_tools.py"

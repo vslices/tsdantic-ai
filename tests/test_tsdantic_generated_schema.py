@@ -19,7 +19,7 @@ def test_generated_schema_is_valid(name: str) -> None:
     [{'question': 'What happened?'}, {'question': 'What happened?', 'mode': 'brief'}],
 )
 def test_generated_request_accepts(value: object) -> None:
-    Draft202012Validator(SCHEMAS['ResearchRequest']).validate(value)
+    Draft202012Validator(SCHEMAS['ResearchRequest']).validate(value)  # pyright: ignore[reportUnknownMemberType]
 
 
 @pytest.mark.parametrize(
@@ -29,11 +29,11 @@ def test_generated_request_accepts(value: object) -> None:
 )
 def test_generated_request_rejects(value: object) -> None:
     with pytest.raises(ValidationError):
-        Draft202012Validator(SCHEMAS['ResearchRequest']).validate(value)
+        Draft202012Validator(SCHEMAS['ResearchRequest']).validate(value)  # pyright: ignore[reportUnknownMemberType]
 
 
 def test_generated_result_accepts() -> None:
-    Draft202012Validator(SCHEMAS['ResearchResult']).validate({
+    Draft202012Validator(SCHEMAS['ResearchResult']).validate({  # pyright: ignore[reportUnknownMemberType]
         'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5}],
         'unresolved': [], 'status': 'partial',
     })
@@ -50,4 +50,4 @@ def test_generated_result_accepts() -> None:
 )
 def test_generated_result_rejects(value: object) -> None:
     with pytest.raises(ValidationError):
-        Draft202012Validator(SCHEMAS['ResearchResult']).validate(value)
+        Draft202012Validator(SCHEMAS['ResearchResult']).validate(value)  # pyright: ignore[reportUnknownMemberType]
