@@ -1,0 +1,45 @@
+name: TSdantic contracts
+
+on:
+  pull_request:
+    paths:
+      - 'typescript-contracts/**'
+      - 'pydantic_ai_slim/pydantic_ai/external_contracts.py'
+      - 'pydantic_ai_slim/pydantic_ai/contract_tools.py'
+      - 'tests/test_external_contracts.py'
+      - 'tests/test_tsdantic_*.py'
+      - '.github/workflows/tsdantic-contracts.yml'
+  push:
+    branches: [main, feat/tsdantic-external-contracts]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify TypeScript lowering
+        working-directory: typescript-contracts
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run --silent generate | cmp research.schema.json -
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+      - name: Verify generated schemas and native agent boundaries
+        run: |
+          uv run --python 3.12 --frozen --package pydantic-ai-slim --no-default-groups --extra jsonschema --with pytest==9.0.2 python -m pytest --noconftest -c /dev/null -q \
+            "$GITHUB_WORKSPACE/tests/test_external_contracts.py" \
+            "$GITHUB_WORKSPACE/tests/test_tsdantic_generated_schema.py" \
+            "$GITHUB_WORKSPACE/tests/test_tsdantic_contract_tools.py"
