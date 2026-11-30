@@ -10,7 +10,15 @@ from pydantic import ValidationError
 from pydantic_ai import Agent, RunContext, UsageLimits
 from pydantic_ai.contract_tools import contract_tool
 from pydantic_ai.external_contracts import ExternalContract
-from pydantic_ai.messages import ModelMessage, ModelRequest, ModelResponse, TextPart, ToolCallPart, ToolReturnPart, UserPromptPart
+from pydantic_ai.messages import (
+    ModelMessage,
+    ModelRequest,
+    ModelResponse,
+    TextPart,
+    ToolCallPart,
+    ToolReturnPart,
+    UserPromptPart,
+)
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 from pydantic_ai.profiles.openai import OpenAIJsonSchemaTransformer
 
@@ -21,8 +29,13 @@ VALID = {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5}], 'unre
 
 
 def tool_returns(messages: list[ModelMessage]) -> list[ToolReturnPart]:
-    return [part for message in messages if isinstance(message, ModelRequest)
-            for part in message.parts if isinstance(part, ToolReturnPart)]
+    return [
+        part
+        for message in messages
+        if isinstance(message, ModelRequest)
+        for part in message.parts
+        if isinstance(part, ToolReturnPart)
+    ]
 
 
 @pytest.mark.parametrize('value', [b'bytes', (1, 2), {1: 'not a string key'}, object(), float('inf')])
@@ -50,8 +63,13 @@ def test_two_agents_exchange_generated_contracts_and_retry_bad_request() -> None
     received: list[dict[str, Any]] = []
 
     def worker_model(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
-        prompt = next(part.content for message in messages if isinstance(message, ModelRequest)
-                      for part in message.parts if isinstance(part, UserPromptPart))
+        prompt = next(
+            part.content
+            for message in messages
+            if isinstance(message, ModelRequest)
+            for part in message.parts
+            if isinstance(part, UserPromptPart)
+        )
         assert isinstance(prompt, str)
         received.append(json.loads(prompt))
         return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, VALID)])

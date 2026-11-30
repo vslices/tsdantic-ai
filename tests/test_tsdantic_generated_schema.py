@@ -24,8 +24,14 @@ def test_generated_request_accepts(value: object) -> None:
 
 @pytest.mark.parametrize(
     'value',
-    [{}, {'question': ''}, {'question': 1}, {'question': 'x', 'mode': None},
-     {'question': 'x', 'mode': 'other'}, {'question': 'x', 'extra': True}],
+    [
+        {},
+        {'question': ''},
+        {'question': 1},
+        {'question': 'x', 'mode': None},
+        {'question': 'x', 'mode': 'other'},
+        {'question': 'x', 'extra': True},
+    ],
 )
 def test_generated_request_rejects(value: object) -> None:
     with pytest.raises(ValidationError):
@@ -33,20 +39,24 @@ def test_generated_request_rejects(value: object) -> None:
 
 
 def test_generated_result_accepts() -> None:
-    Draft202012Validator(SCHEMAS['ResearchResult']).validate({  # pyright: ignore[reportUnknownMemberType]
+    value: dict[str, object] = {
         'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5}],
-        'unresolved': [], 'status': 'partial',
-    })
+        'unresolved': [],
+        'status': 'partial',
+    }
+    Draft202012Validator(SCHEMAS['ResearchResult']).validate(value)  # pyright: ignore[reportUnknownMemberType]
 
 
 @pytest.mark.parametrize(
     'value',
-    [{'findings': [], 'unresolved': [], 'status': 'other'},
-     {'findings': [{'claim': '', 'evidence': 'b', 'confidence': 0.5}], 'unresolved': [], 'status': 'complete'},
-     {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 1.5}], 'unresolved': [], 'status': 'complete'},
-     {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': True}], 'unresolved': [], 'status': 'complete'},
-     {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5, 'extra': 1}], 'unresolved': [], 'status': 'complete'},
-     {'findings': [], 'unresolved': [1], 'status': 'partial'}],
+    [
+        {'findings': [], 'unresolved': [], 'status': 'other'},
+        {'findings': [{'claim': '', 'evidence': 'b', 'confidence': 0.5}], 'unresolved': [], 'status': 'complete'},
+        {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 1.5}], 'unresolved': [], 'status': 'complete'},
+        {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': True}], 'unresolved': [], 'status': 'complete'},
+        {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5, 'extra': 1}], 'unresolved': [], 'status': 'complete'},
+        {'findings': [], 'unresolved': [1], 'status': 'partial'},
+    ],
 )
 def test_generated_result_rejects(value: object) -> None:
     with pytest.raises(ValidationError):

@@ -9,3 +9,7 @@ Date: 2026-11-29. Branch feat/tsdantic-external-contracts; [draft PR #1](https:/
 - Next: inspect follow-up CI and fix actual code/test failures. Keep PR draft until quality and review status is understood. Continue harness verification/experiments independently.
 
 Local container cannot install exact runtime dependencies due to DNS/network; Actions resolved focused native tests. Offline portable npm lockfile still missing; dependency exact version pinned. No real model inference or paid services.
+
+## Follow-up (next execution)
+
+Focused CI 46325109366 at f06fbae passed 22 Node and 36 Python tests; package-label gate passed. Inherited CI 46325109485 job 141542106389 reported two Ruff formatting changes and two Pyright diagnostics on a multiline suppression. Applied the exact formatting guidance and moved the third-party-member suppression to a single-line validated call. No runtime modules changed. Follow-up verification pending. CodSpeed 46325110083 failed uploading results with HTTP 401; external service credentials are outside the MVP scope. Do not bypass or supply secrets. Agent Harness now continues R07/R08/R12 experimental readiness, corpus and reporting, approved by owner.
