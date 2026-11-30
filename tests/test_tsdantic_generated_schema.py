@@ -54,7 +54,11 @@ def test_generated_result_accepts() -> None:
         {'findings': [{'claim': '', 'evidence': 'b', 'confidence': 0.5}], 'unresolved': [], 'status': 'complete'},
         {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 1.5}], 'unresolved': [], 'status': 'complete'},
         {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': True}], 'unresolved': [], 'status': 'complete'},
-        {'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5, 'extra': 1}], 'unresolved': [], 'status': 'complete'},
+        {
+            'findings': [{'claim': 'a', 'evidence': 'b', 'confidence': 0.5, 'extra': 1}],
+            'unresolved': [],
+            'status': 'complete',
+        },
         {'findings': [], 'unresolved': [1], 'status': 'partial'},
     ],
 )

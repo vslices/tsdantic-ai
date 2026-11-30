@@ -13,3 +13,5 @@ Local container cannot install exact runtime dependencies due to DNS/network; Ac
 ## Follow-up (next execution)
 
 Focused CI 46325109366 at f06fbae passed 22 Node and 36 Python tests; package-label gate passed. Inherited CI 46325109485 job 141542106389 reported two Ruff formatting changes and two Pyright diagnostics on a multiline suppression. Applied the exact formatting guidance and moved the third-party-member suppression to a single-line validated call. No runtime modules changed. Follow-up verification pending. CodSpeed 46325110083 failed uploading results with HTTP 401; external service credentials are outside the MVP scope. Do not bypass or supply secrets. Agent Harness now continues R07/R08/R12 experimental readiness, corpus and reporting, approved by owner.
+
+Inherited quality run 46327667690, job 141550129615: both Pyright checks now report 0 errors, 0 warnings. Pre-commit still requested one multiline formatting adjustment in test_tsdantic_generated_schema.py; applied exact remaining diff from logs. Focused CI 46327667595 green; no runtime changes. Follow-up CI pending. External CodSpeed/reviewer credentials not added.
