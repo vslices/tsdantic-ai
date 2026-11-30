@@ -21,6 +21,13 @@ AGENT_INSTRUCTION_FILES = {'AGENTS.md', 'CLAUDE.md'}
 # Pages left out of `docs/navigation.yml` on purpose. Publishing one is a decision of its own: add its
 # navigation entry and remove it from here.
 UNPUBLISHED_PAGES = {
+    'development/blockers.md': 'TSdantic fork engineering continuity, not end-user documentation.',
+    'development/decisions.md': 'TSdantic fork engineering continuity, not end-user documentation.',
+    'development/execution-state.md': 'TSdantic fork engineering continuity, not end-user documentation.',
+    'development/realizations/R00.md': 'TSdantic fork engineering evidence, not end-user documentation.',
+    'development/realizations/R02.md': 'TSdantic fork engineering evidence, not end-user documentation.',
+    'development/realizations/R03.md': 'TSdantic fork engineering evidence, not end-user documentation.',
+    'development/roadmap.md': 'TSdantic fork engineering continuity, not end-user documentation.',
     'harness/mutation-testing.md': (
         "Contributor guidance for mutation-testing the harness's own filesystem and shell toolsets, "
         'not something a reader of these docs can use.'
